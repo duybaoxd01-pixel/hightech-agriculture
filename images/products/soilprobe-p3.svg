@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9ece8"/></radialGradient>
+  <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+  <filter id="blur4"><feGaussianBlur stdDeviation="3"/></filter>
+  <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#57906b"/><stop offset=".55" stop-color="#1f6b3a"/><stop offset="1" stop-color="#164d29"/></linearGradient>
+  <linearGradient id="bodyH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#18552e"/><stop offset=".45" stop-color="#4b8861"/><stop offset="1" stop-color="#17502b"/></linearGradient>
+  <linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dee3"/></linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f3f5"/><stop offset=".5" stop-color="#b8c0c8"/><stop offset="1" stop-color="#7d8790"/></linearGradient>
+  <linearGradient id="metalH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a939c"/><stop offset=".5" stop-color="#eef1f3"/><stop offset="1" stop-color="#8a939c"/></linearGradient>
+  <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b5563"/><stop offset="1" stop-color="#111827"/></linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient>
+  <linearGradient id="solar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b5bdb"/><stop offset="1" stop-color="#0b1d51"/></linearGradient>
+  <linearGradient id="tank" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e5e9ee"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#cfd6dd"/></linearGradient>
+  <radialGradient id="rotor" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#111" stop-opacity=".45"/><stop offset=".8" stop-color="#111" stop-opacity=".22"/><stop offset="1" stop-color="#111" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="800" height="800" fill="url(#bg)"/>
+<g transform="translate(400 420) scale(1.0) translate(-400 -420)"><ellipse cx="400" cy="720" rx="120" ry="26" fill="#000" opacity=".16" filter="url(#blur)"/>
+<rect x="383" y="300" width="34" height="380" rx="14" fill="url(#metalH)"/>
+<rect x="379" y="430" width="42" height="24" rx="6" fill="url(#metal)" stroke="#6b7280"/><text x="440" y="447" font-family="Arial" font-size="15" fill="#6b7280">10 cm</text>
+<rect x="379" y="530" width="42" height="24" rx="6" fill="url(#metal)" stroke="#6b7280"/><text x="440" y="547" font-family="Arial" font-size="15" fill="#6b7280">20 cm</text>
+<rect x="379" y="630" width="42" height="24" rx="6" fill="url(#metal)" stroke="#6b7280"/><text x="440" y="647" font-family="Arial" font-size="15" fill="#6b7280">30 cm</text>
+<path d="M383 676 l17 40 l17 -40z" fill="#9ca3af"/>
+<rect x="345" y="170" width="110" height="140" rx="24" fill="url(#body)"/>
+<rect x="345" y="245" width="110" height="10" fill="#b5f23d"/>
+<rect x="360" y="188" width="80" height="40" rx="8" fill="#0f172a"/><text x="400" y="215" text-anchor="middle" font-family="Courier New" font-weight="700" font-size="19" fill="#4ade80">32%</text>
+<text x="400" y="290" text-anchor="middle" font-family="Arial" font-weight="800" font-size="11" fill="#fff" letter-spacing="1">SOILPROBE P3</text>
+<rect x="430" y="120" width="8" height="54" rx="3" fill="#111827"/><circle cx="434" cy="118" r="7" fill="#111827"/></g>
+</svg>

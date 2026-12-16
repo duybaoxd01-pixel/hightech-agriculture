@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9ece8"/></radialGradient>
+  <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+  <filter id="blur4"><feGaussianBlur stdDeviation="3"/></filter>
+  <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#50ba77"/><stop offset=".55" stop-color="#16a34a"/><stop offset="1" stop-color="#0f7535"/></linearGradient>
+  <linearGradient id="bodyH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#11823b"/><stop offset=".45" stop-color="#44b56e"/><stop offset="1" stop-color="#107a37"/></linearGradient>
+  <linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dee3"/></linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f3f5"/><stop offset=".5" stop-color="#b8c0c8"/><stop offset="1" stop-color="#7d8790"/></linearGradient>
+  <linearGradient id="metalH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a939c"/><stop offset=".5" stop-color="#eef1f3"/><stop offset="1" stop-color="#8a939c"/></linearGradient>
+  <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b5563"/><stop offset="1" stop-color="#111827"/></linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient>
+  <linearGradient id="solar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b5bdb"/><stop offset="1" stop-color="#0b1d51"/></linearGradient>
+  <linearGradient id="tank" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e5e9ee"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#cfd6dd"/></linearGradient>
+  <radialGradient id="rotor" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#111" stop-opacity=".45"/><stop offset=".8" stop-color="#111" stop-opacity=".22"/><stop offset="1" stop-color="#111" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="800" height="800" fill="url(#bg)"/>
+<g transform="translate(400 420) scale(1.12) translate(-400 -420)"><ellipse cx="400" cy="595" rx="250" ry="26" fill="#000" opacity=".16" filter="url(#blur)"/>
+<path d="M230 300 L560 270 L600 330 L270 362 Z" fill="url(#solar)" stroke="#94a3b8" stroke-width="5"/>
+<line x1="296" y1="294" x2="336" y2="356" stroke="#93c5fd" stroke-opacity=".5" stroke-width="2"/>
+<line x1="362" y1="288" x2="402" y2="350" stroke="#93c5fd" stroke-opacity=".5" stroke-width="2"/>
+<line x1="428" y1="282" x2="468" y2="344" stroke="#93c5fd" stroke-opacity=".5" stroke-width="2"/>
+<line x1="494" y1="276" x2="534" y2="338" stroke="#93c5fd" stroke-opacity=".5" stroke-width="2"/>
+<line x1="560" y1="270" x2="600" y2="332" stroke="#93c5fd" stroke-opacity=".5" stroke-width="2"/>
+<line x1="250" y1="331" x2="580" y2="300" stroke="#93c5fd" stroke-opacity=".5" stroke-width="2"/>
+<rect x="250" y="350" width="20" height="170" fill="url(#metalH)"/>
+<circle cx="260" cy="540" r="50" fill="url(#dark)"/><circle cx="260" cy="540" r="26" fill="url(#metal)"/><circle cx="260" cy="540" r="8" fill="#374151"/>
+<rect x="550" y="350" width="20" height="170" fill="url(#metalH)"/>
+<circle cx="560" cy="540" r="50" fill="url(#dark)"/><circle cx="560" cy="540" r="26" fill="url(#metal)"/><circle cx="560" cy="540" r="8" fill="#374151"/>
+<rect x="240" y="380" width="340" height="26" rx="8" fill="url(#metal)"/>
+<rect x="320" y="400" width="180" height="80" rx="14" fill="url(#body)"/>
+<rect x="320" y="440" width="180" height="8" fill="#b5f23d"/>
+<text x="410" y="432" text-anchor="middle" font-family="Arial" font-weight="800" font-size="14" fill="#fff" letter-spacing="2">WEEDBOT</text>
+<rect x="372" y="480" width="76" height="34" rx="8" fill="url(#dark)"/><circle cx="395" cy="497" r="9" fill="url(#glass)"/><circle cx="425" cy="497" r="9" fill="url(#glass)"/>
+<path d="M335 515 l6 60 l8 -4" stroke="#6b7280" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M365 515 l6 60 l8 -4" stroke="#6b7280" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M395 515 l6 60 l8 -4" stroke="#6b7280" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M425 515 l6 60 l8 -4" stroke="#6b7280" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M455 515 l6 60 l8 -4" stroke="#6b7280" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M485 515 l6 60 l8 -4" stroke="#6b7280" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+</svg>

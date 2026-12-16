@@ -262,6 +262,11 @@
     .foot-feature i { color: var(--lime); width: 18px; margin-top: 4px; }
     .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 20px 0 28px;
       border-top: 1px solid rgba(255,255,255,.1); font-size: .8rem; color: #7f9187; }
+    .pw-rules { list-style: none; padding: 10px 0 0; margin: 0; font-size: .82rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; }
+    .pw-rules li { color: #8a8f8c; display: flex; align-items: center; gap: 6px; }
+    .pw-rules li i { font-size: .7rem; }
+    .pw-rules li.ok { color: var(--green); font-weight: 600; }
+    .pw-rules li.ok i { font-size: .85rem; }
     .preview-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .preview-grid img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 8px; }
   </style>
@@ -362,7 +367,11 @@
             </div>
             <div class="mb-3">
               <label class="form-label">Mật khẩu</label>
-              <input type="password" class="form-control" name="password" placeholder="Tối thiểu 6 ký tự">
+              <div class="input-group">
+                <input type="password" class="form-control" name="password" placeholder="Nhập mật khẩu" data-input="Auth.checkPassword" autocomplete="current-password">
+                <button class="btn btn-outline-secondary" type="button" data-action="Auth.togglePassword" aria-label="Hiện mật khẩu"><i class="fa-regular fa-eye"></i></button>
+              </div>
+              <ul class="pw-rules d-none" id="pwRules"></ul>
             </div>
             <div class="text-danger small mb-2" data-error></div>
             <button type="submit" class="btn btn-green w-100 py-2" id="authSubmit">Đăng nhập</button>
@@ -471,10 +480,23 @@
       }
       this.profile = profile;
     },
+    /* Quy tắc mật khẩu khi đăng ký: [đạt?, mô tả] */
+    passwordRules(pw = '') {
+      return [
+        [pw.length >= 10, 'Ít nhất 10 ký tự'],
+        [/[A-Z]/.test(pw), 'Có chữ viết hoa (A–Z)'],
+        [/[0-9]/.test(pw), 'Có chữ số (0–9)'],
+        [/[^A-Za-z0-9]/.test(pw), 'Có ký tự đặc biệt (! @ # $ % …)']
+      ];
+    },
     validate({ name, email, password }, isRegister) {
-      if (isRegister && (!name || name.length < 2)) return 'Vui lòng nhập họ tên.';
+      if (isRegister && (!name || name.trim().length < 2)) return 'Vui lòng nhập họ tên.';
       if (!/^\S+@\S+\.\S+$/.test(email || '')) return 'Email không hợp lệ.';
-      if ((password || '').length < 6) return 'Mật khẩu tối thiểu 6 ký tự.';
+      if (!password) return 'Vui lòng nhập mật khẩu.';
+      if (isRegister) {
+        const missing = this.passwordRules(password).filter(([ok]) => !ok).map(([, label]) => label.charAt(0).toLowerCase() + label.slice(1));
+        if (missing.length) return 'Mật khẩu chưa đạt yêu cầu: ' + missing.join(', ') + '.';
+      }
       return null;
     },
     async signUp(name, email, password) {
@@ -558,7 +580,7 @@
       return this.ratings;
     },
     async getByProduct(id) {
-      return unwrap(await db.from('reviews').select('*, profiles(id, full_name, avatar_url)').eq('product_id', id).order('created_at', { ascending: false }));
+      return unwrap(await db.from('reviews').select('*, profiles!reviews_user_id_fkey(id, full_name, avatar_url)').eq('product_id', id).order('created_at', { ascending: false }));
     },
     summarize(list) {
       const by = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
@@ -635,7 +657,7 @@
   };
 
   const PostModel = {
-    SELECT: '*, profiles(id, full_name, avatar_url), post_likes(count), comments(count)',
+    SELECT: '*, profiles!posts_user_id_fkey(id, full_name, avatar_url), post_likes(count), comments(count)',
     byId: new Map(), likes: new Set(), saves: new Set(),
     normalize(p) {
       const post = { ...p, author: p.profiles || { full_name: 'Ẩn danh' }, like_count: p.post_likes?.[0]?.count || 0,
@@ -704,12 +726,12 @@
 
   const CommentModel = {
     async getByPost(postId) {
-      return unwrap(await db.from('comments').select('*, profiles(id, full_name, avatar_url)').eq('post_id', postId).order('created_at'));
+      return unwrap(await db.from('comments').select('*, profiles!comments_user_id_fkey(id, full_name, avatar_url)').eq('post_id', postId).order('created_at'));
     },
     validate(content) { return (content || '').trim().length < 1 ? 'Bình luận không được để trống.' : null; },
     async create(post, content) {
       const row = unwrap(await db.from('comments').insert({ post_id: post.id, user_id: AuthModel.user.id, content: content.trim() })
-        .select('*, profiles(id, full_name, avatar_url)').single());
+        .select('*, profiles!comments_user_id_fkey(id, full_name, avatar_url)').single());
       post.comment_count++;
       return row;
     }
@@ -774,7 +796,7 @@
       return this.date(v);
     },
     soldText(n) { return n >= 1000 ? (n / 1000).toFixed(1).replace('.', ',') + 'k' : n; },
-    img(src, cls = '', alt = '') { return `<img src="${this.esc(src)}" class="${cls} img-fallback" alt="${this.esc(alt)}" loading="lazy" onerror="this.style.visibility='hidden'">`; },
+    img(src, cls = '', alt = '') { return `<img src="${this.esc(src)}" class="${cls} img-fallback" alt="${this.esc(alt)}" loading="lazy" onerror="this.onerror=null;this.src='images/fallback.svg'">`; },
     avatar(p, size = 40) {
       const name = p?.full_name || '?';
       if (p?.avatar_url) return `<img src="${this.esc(p.avatar_url)}" class="avatar" style="width:${size}px;height:${size}px" alt="">`;
@@ -826,7 +848,17 @@
              </ul></div>`
         : `<button class="btn btn-dark-pill px-4" data-action="Auth.open">Đăng nhập</button>`;
     },
+    renderPasswordRules(rules) {
+      document.getElementById('pwRules').innerHTML = rules.map(([ok, label]) =>
+        `<li class="${ok ? 'ok' : ''}"><i class="fa-solid ${ok ? 'fa-circle-check' : 'fa-circle'}"></i>${label}</li>`).join('');
+    },
     setAuthMode(isRegister) {
+      document.getElementById('pwRules').classList.toggle('d-none', !isRegister);
+      const pw = document.querySelector('#authModal [name=password]');
+      pw.placeholder = isRegister ? 'Ít nhất 10 ký tự, có chữ hoa, số, ký tự đặc biệt' : 'Nhập mật khẩu';
+      pw.autocomplete = isRegister ? 'new-password' : 'current-password';
+      this.renderPasswordRules(AuthModel.passwordRules(pw.value));
+      document.querySelector('#authModal [data-error]').textContent = '';
       document.getElementById('authTitle').textContent = isRegister ? 'Đăng ký tài khoản' : 'Đăng nhập';
       document.getElementById('authSubmit').textContent = isRegister ? 'Đăng ký' : 'Đăng nhập';
       document.getElementById('nameGroup').classList.toggle('d-none', !isRegister);
@@ -951,7 +983,7 @@
           </div></section></div></div></div>`);
     },
     productImage(src, i) {
-      const img = document.querySelector('#pdMain img'); if (img) { img.src = src; img.style.visibility = ''; }
+      const img = document.querySelector('#pdMain img'); if (img) { img.onerror = () => { img.onerror = null; img.src = 'images/fallback.svg'; }; img.src = src; }
       document.querySelectorAll('.gallery-thumbs img').forEach((t, k) => t.classList.toggle('active', k === i));
     },
     productGrid(list, ratings) {
@@ -971,7 +1003,7 @@
           <span class="text-primary">${ProductModel.CATEGORIES[p.category]}</span> <i class="fa-solid fa-chevron-right mx-1 small-meta"></i><span>${this.esc(p.name)}</span></nav>
         <div class="panel p-3 p-md-4 mb-3"><div class="row g-4">
           <div class="col-md-5"><div class="gallery-main" id="pdMain">${this.img(p.images?.[st.image] || p.images?.[0], '', p.name)}</div>
-            <div class="gallery-thumbs">${(p.images || []).map((src, i) => `<img src="${this.esc(src)}" class="${i === st.image ? 'active' : ''}" data-action="Shop.image" data-hover="Shop.image" data-i="${i}" alt="">`).join('')}</div></div>
+            <div class="gallery-thumbs">${(p.images || []).map((src, i) => `<img src="${this.esc(src)}" class="${i === st.image ? 'active' : ''}" data-action="Shop.image" data-hover="Shop.image" data-i="${i}" alt="" onerror="this.onerror=null;this.src='images/fallback.svg'">`).join('')}</div></div>
           <div class="col-md-7">
             <div class="pd-title">${p.badge ? `<span class="badge me-2" style="background:var(--shop);font-size:.7rem;vertical-align:middle">${this.esc(p.badge)}</span>` : ''}${this.esc(p.name)}</div>
             <div class="pd-stats my-2"><span><span class="num">${summary.avg.toFixed(1)}</span>${this.stars(summary.avg)}</span>
@@ -1097,7 +1129,7 @@
     postImages(p) {
       if (!p.images.length) return '';
       const n = Math.min(p.images.length, 4);
-      return `<div class="pin-imgs n${n}">${p.images.slice(0, 4).map((src, i) => `<img src="${this.esc(src)}" alt="" loading="lazy" data-action="Community.open" data-id="${p.id}" data-i="${i}" onerror="this.style.visibility='hidden'">`).join('')}</div>`;
+      return `<div class="pin-imgs n${n}">${p.images.slice(0, 4).map((src, i) => `<img src="${this.esc(src)}" alt="" loading="lazy" data-action="Community.open" data-id="${p.id}" data-i="${i}" onerror="this.onerror=null;this.src='images/fallback.svg'">`).join('')}</div>`;
     },
     postTags(p, activeTag) {
       return p.tags.length ? `<div class="pin-tags">${p.tags.map(t => `<button class="tag-chip ${t === activeTag ? 'active' : ''}" data-action="Community.tag" data-tag="${this.esc(t)}">#${this.esc(t)}</button>`).join('')}</div>` : '';
@@ -1174,7 +1206,7 @@
         <div><i class="fa-solid fa-rss me-2 muted"></i>Có <b>${stats.followers}</b> người theo dõi</div>
         ${isMe ? '<button class="btn btn-light w-100 mt-3 fw-semibold" data-action="Profile.edit">Chỉnh sửa chi tiết</button>' : ''}</div>`;
       const photoCard = `<div class="fb-card"><div class="d-flex justify-content-between"><h5>Ảnh</h5>${photos.length > 9 ? '<a href="#" class="text-primary small" data-action="Profile.tab" data-tab="photos">Xem tất cả</a>' : ''}</div>
-        ${photos.length ? `<div class="photo-grid">${photos.slice(0, 9).map(src => `<img src="${this.esc(src)}" alt="" onerror="this.style.visibility='hidden'">`).join('')}</div>` : '<div class="small-meta">Chưa có ảnh.</div>'}</div>`;
+        ${photos.length ? `<div class="photo-grid">${photos.slice(0, 9).map(src => `<img src="${this.esc(src)}" alt="" onerror="this.onerror=null;this.src='images/fallback.svg'">`).join('')}</div>` : '<div class="small-meta">Chưa có ảnh.</div>'}</div>`;
       const composer = isMe ? `<div class="compose-box mb-3">${this.avatar(u, 40)}<div class="fake-input" data-action="Community.compose">${this.esc(u.full_name.split(' ').pop())} ơi, bạn đang nghĩ gì thế?</div></div>` : '';
       const feed = list => list.length ? `<div class="feed">${list.map(p => this.postCard(p, me)).join('')}</div>` : '<div class="fb-card text-center muted py-5">Chưa có bài viết nào.</div>';
       let body;
@@ -1215,6 +1247,12 @@
     isRegister: false, pendingHash: null,
     open(el, e) { e?.preventDefault(); this.isRegister = false; View.setAuthMode(false); View.modal('authModal').show(); },
     toggleMode(el, e) { e.preventDefault(); this.isRegister = !this.isRegister; View.setAuthMode(this.isRegister); },
+    checkPassword(el) { if (this.isRegister) View.renderPasswordRules(AuthModel.passwordRules(el.value)); },
+    togglePassword(el) {
+      const input = el.previousElementSibling, show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      el.innerHTML = `<i class="fa-regular ${show ? 'fa-eye-slash' : 'fa-eye'}"></i>`;
+    },
     require(hashAfter) {                      // gọi khi cần đăng nhập mới làm tiếp được
       if (AuthModel.isLoggedIn()) return true;
       this.pendingHash = hashAfter || null; this.open(); return false;

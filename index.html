@@ -241,8 +241,27 @@
     .feed .pin { display: block; margin-bottom: 16px; border-radius: 10px; }
     @media (max-width: 767px) { .cover { height: 200px; } .profile-head { justify-content: center; text-align: center; } }
 
-    footer.site { background: var(--dark); color: #b9c6be; }
-    footer.site a:hover { color: var(--lime); }
+    footer.site { background: var(--dark); color: #a9b8af; margin-top: 0; font-size: .92rem; }
+    .foot-cta { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+      padding: 44px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .foot-cta h3 { color: #fff; font-family: var(--serif); font-weight: 600; font-size: clamp(1.3rem, 2.4vw, 1.8rem); max-width: 620px; margin: 6px 0 0; line-height: 1.3; }
+    .foot-kicker { color: var(--lime); font-size: .72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+    .btn-foot-ghost { border: 1px solid rgba(255,255,255,.3); color: #fff; border-radius: 10px; font-weight: 600; }
+    .btn-foot-ghost:hover { background: rgba(255,255,255,.08); color: #fff; }
+    .foot-main { padding: 44px 0 32px; }
+    .foot-main .brand { display: inline-flex; }
+    .foot-desc { line-height: 1.7; max-width: 340px; }
+    footer.site h6 { color: #fff; font-weight: 700; font-size: .78rem; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 16px; }
+    .foot-main a:not(.brand) { display: block; color: #a9b8af; padding: 4px 0; transition: color .15s, transform .15s; }
+    .foot-main a:not(.brand):hover { color: var(--lime); transform: translateX(3px); }
+    .foot-social { display: flex; gap: 10px; margin-top: 18px; }
+    .foot-social a { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.15); display: inline-flex !important;
+      align-items: center; justify-content: center; color: #fff !important; padding: 0 !important; }
+    .foot-social a:hover { background: var(--lime); color: var(--dark) !important; border-color: var(--lime); transform: none !important; }
+    .foot-feature { display: flex; gap: 12px; align-items: flex-start; padding: 5px 0; }
+    .foot-feature i { color: var(--lime); width: 18px; margin-top: 4px; }
+    .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 20px 0 28px;
+      border-top: 1px solid rgba(255,255,255,.1); font-size: .8rem; color: #7f9187; }
     .preview-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .preview-grid img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 8px; }
   </style>
@@ -275,24 +294,51 @@
 
   <main id="app"></main>
 
-  <footer class="site py-5">
+  <footer class="site">
     <div class="container">
-      <div class="row g-4">
-        <div class="col-md-5">
-          <h5 class="text-white fw-bold">HighTech-Agriculture</h5>
-          <p class="small mb-0">Tạp chí, cửa hàng và cộng đồng cho nông nghiệp công nghệ cao tại Việt Nam.</p>
+      <div class="foot-cta">
+        <div>
+          <div class="foot-kicker">Cộng đồng Nhà Nông</div>
+          <h3>Chia sẻ kinh nghiệm, hỏi đáp thiết bị cùng nhà nông khắp cả nước.</h3>
         </div>
-        <div class="col-6 col-md-3 small">
-          <div class="text-white fw-bold mb-2">Khám phá</div>
-          <div><a href="#/">Trang chủ</a></div><div><a href="#/shop">Sản phẩm</a></div><div><a href="#/community">Cộng đồng</a></div>
-        </div>
-        <div class="col-6 col-md-4 small">
-          <div class="text-white fw-bold mb-2">Công nghệ</div>
-          HTML · Bootstrap 5.3 · JavaScript · Supabase · Vercel
+        <div class="d-flex gap-2 flex-wrap">
+          <a href="#/community" class="btn btn-lime px-4 py-2">Tham gia ngay</a>
+          <a href="#/shop" class="btn btn-foot-ghost px-4 py-2">Xem sản phẩm</a>
         </div>
       </div>
-      <hr class="border-secondary">
-      <div class="small text-center">© 2026 HighTech-Agriculture · Đồ án môn học · Ảnh minh họa: Unsplash</div>
+      <div class="row g-4 foot-main">
+        <div class="col-lg-4">
+          <a href="#/" class="brand text-white mb-3">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#b5f23d"/><path d="M16 46C16 28 28 16 50 15c-1 21-13 32-31 32" fill="#0b1f14"/><path d="M17 48c7-10 14-16 25-22" stroke="#b5f23d" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+            <span>HighTech-Agri</span>
+          </a>
+          <p class="foot-desc">Tạp chí, cửa hàng và cộng đồng cho nông nghiệp công nghệ cao tại Việt Nam: Edge AI, drone, robot và IoT cho đồng ruộng.</p>
+          <div class="foot-social">
+            <a href="#/community" aria-label="Cộng đồng"><i class="fa-solid fa-people-group"></i></a>
+            <a href="#/" aria-label="Tạp chí"><i class="fa-regular fa-newspaper"></i></a>
+            <a href="#/shop" aria-label="Cửa hàng"><i class="fa-solid fa-store"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h6>Khám phá</h6>
+          <a href="#/">Trang chủ</a><a href="#/shop">Sản phẩm</a><a href="#/community">Cộng đồng</a><a href="#/cart">Giỏ hàng</a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <h6>Chuyên mục</h6>
+          <a href="#/" data-action="Home.section" data-section="edge">Edge AI</a><a href="#/" data-action="Home.section" data-section="uav">UAV / Drone</a>
+          <a href="#/" data-action="Home.section" data-section="ugv">Robot UGV</a><a href="#/" data-action="Home.section" data-section="iot">IoT nông nghiệp</a>
+        </div>
+        <div class="col-md-4 col-lg-3">
+          <h6>Cam kết</h6>
+          <div class="foot-feature"><i class="fa-solid fa-shield-halved"></i>Hàng chính hãng, bảo hành theo hãng</div>
+          <div class="foot-feature"><i class="fa-solid fa-truck-fast"></i>Miễn phí giao từ 2.000.000 ₫</div>
+          <div class="foot-feature"><i class="fa-solid fa-screwdriver-wrench"></i>Hướng dẫn vận hành tận ruộng</div>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 HighTech-Agriculture · Đồ án môn học</span>
+        <span>HTML · Bootstrap 5.3 · JavaScript · Supabase · Vercel · Ảnh: Unsplash</span>
+      </div>
     </div>
   </footer>
 
@@ -396,11 +442,12 @@
    *  CẤU HÌNH — dán Project URL và Publishable key của Supabase
    * ===================================================================== */
   const CONFIG = {
-    SUPABASE_URL: 'https://wcgxwtbrdcxvxdqwzebu.supabase.co/rest/v1/',
+    SUPABASE_URL: 'https://wcgxwtbrdcxvxdqwzebu.supabase.co',
     SUPABASE_ANON_KEY: 'sb_publishable_mJu3Sr-av3HBA_F1Zawc_w_UgLltso8'
   };
+  CONFIG.SUPABASE_URL = CONFIG.SUPABASE_URL.trim().replace(/\/(rest|auth|storage)\/v1\/?.*$/, '').replace(/\/+$/, '');
   const CONFIGURED = !CONFIG.SUPABASE_URL.startsWith('YOUR_');
-  const db = CONFIGURED ? window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY) : null;
+  const db = CONFIGURED ? window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY.trim()) : null;
 
   /* =====================================================================
    *  MODEL — dữ liệu, truy vấn Supabase, quy tắc nghiệp vụ

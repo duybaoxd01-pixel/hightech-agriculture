@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HighTech-Agriculture | Robot & Nông nghiệp công nghệ cao</title>
+  <meta name="description" content="Tạp chí công nghệ, cửa hàng robot nông nghiệp và cộng đồng nhà nông thông minh.">
+
+  <!-- Bootstrap 5.3 + Font Awesome 6 + Google Font hỗ trợ tiếng Việt -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --hta-dark: #0f2418;
+      --hta-green: #1f6b3a;
+      --hta-lime: #a3e635;
+      --hta-cream: #f6f5ef;
+      --hta-ink: #1c2420;
+      --hta-muted: #6b746f;
+    }
+    body { font-family: 'Be Vietnam Pro', sans-serif; background: var(--hta-cream); color: var(--hta-ink); }
+    .navbar { background: var(--hta-dark); }
+    .navbar-brand { font-weight: 800; letter-spacing: -0.5px; }
+    .navbar-brand span { color: var(--hta-lime); }
+    .nav-tab { cursor: pointer; font-weight: 500; }
+    .nav-tab.active { color: var(--hta-lime) !important; }
+    .btn-lime { background: var(--hta-lime); color: var(--hta-dark); font-weight: 600; border: none; }
+    .btn-lime:hover { background: #bef264; color: var(--hta-dark); }
+    .btn-green { background: var(--hta-green); color: #fff; font-weight: 600; border: none; }
+    .btn-green:hover { background: #185a30; color: #fff; }
+
+    /* Hero kiểu tạp chí */
+    .hero { background: linear-gradient(135deg, var(--hta-dark) 0%, var(--hta-green) 100%); color: #fff; padding: 64px 0 48px; }
+    .hero h1 { font-weight: 800; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.15; letter-spacing: -1px; }
+    .hero .kicker { color: var(--hta-lime); text-transform: uppercase; font-weight: 700; letter-spacing: 2px; font-size: .8rem; }
+    .section-title { font-weight: 800; letter-spacing: -0.5px; }
+    .section-title::after { content: ''; display: block; width: 48px; height: 4px; background: var(--hta-lime); margin-top: 8px; }
+
+    /* Thẻ bài viết & sản phẩm */
+    .card { border: none; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 12px rgba(15,36,24,.06); transition: transform .2s, box-shadow .2s; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(15,36,24,.12); }
+    .cover { height: 170px; display: flex; align-items: center; justify-content: center; font-size: 3.2rem; color: rgba(255,255,255,.92); position: relative; }
+    .cover.lg { height: 240px; font-size: 4.5rem; border-radius: 12px; }
+    .cover .tag { position: absolute; top: 12px; left: 12px; font-size: .72rem; background: rgba(0,0,0,.35); padding: 4px 10px; border-radius: 20px; font-weight: 600; letter-spacing: .5px; }
+    .bg-edge   { background: linear-gradient(135deg, #312e81, #6d28d9); }
+    .bg-uav    { background: linear-gradient(135deg, #0e7490, #22d3ee); }
+    .bg-ugv    { background: linear-gradient(135deg, #9a3412, #f97316); }
+    .bg-drone  { background: linear-gradient(135deg, #075985, #38bdf8); }
+    .bg-robot  { background: linear-gradient(135deg, #7c2d12, #fb923c); }
+    .bg-sensor { background: linear-gradient(135deg, #14532d, #4ade80); }
+    .bg-service{ background: linear-gradient(135deg, #713f12, #facc15); }
+    .article-card .card-title { font-weight: 700; line-height: 1.35; }
+    .article-card { cursor: pointer; }
+    .meta { color: var(--hta-muted); font-size: .82rem; }
+    .price { color: var(--hta-green); font-weight: 800; font-size: 1.15rem; }
+    .article-body p { line-height: 1.8; font-size: 1.02rem; }
+
+    .filter-btn { border-radius: 20px; font-weight: 500; }
+    .filter-btn.active { background: var(--hta-dark); color: #fff; border-color: var(--hta-dark); }
+
+    /* Giỏ hàng */
+    .cart-badge { position: absolute; top: -6px; right: -10px; font-size: .68rem; }
+    .cart-item { border-bottom: 1px solid #eee; padding: 12px 0; }
+    .qty-input { width: 64px; }
+
+    /* Cộng đồng */
+    .post-card { border-left: 4px solid var(--hta-lime); }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--hta-green); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+
+    .demo-banner { background: #fef3c7; color: #92400e; font-size: .85rem; }
+    footer { background: var(--hta-dark); color: #cfd8d2; }
+    .page { display: none; }
+    .page.active { display: block; animation: fade .3s ease; }
+    @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== VIEW: KHUNG GIAO DIỆN (HTML) ===================== -->
+
+  <div id="demoBanner" class="demo-banner text-center py-2 d-none">
+    <i class="fa-solid fa-flask me-1"></i> Đang chạy chế độ DEMO (dữ liệu lưu trên trình duyệt). Điền Supabase URL & Key trong CONFIG để kết nối database thật.
+  </div>
+
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#news"><i class="fa-solid fa-seedling me-2"></i>HighTech<span>-Agriculture</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto ms-lg-4">
+          <li class="nav-item"><a class="nav-link nav-tab" data-tab="news" href="#news"><i class="fa-regular fa-newspaper me-1"></i> Tin Tức & Tạp Chí</a></li>
+          <li class="nav-item"><a class="nav-link nav-tab" data-tab="shop" href="#shop"><i class="fa-solid fa-robot me-1"></i> Sản Phẩm & Dịch Vụ</a></li>
+          <li class="nav-item"><a class="nav-link nav-tab" data-tab="community" href="#community"><i class="fa-solid fa-people-group me-1"></i> Cộng Đồng Nhà Nông</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3">
+          <button class="btn btn-outline-light position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartPanel">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span id="cartBadge" class="badge rounded-pill bg-warning text-dark cart-badge">0</span>
+          </button>
+          <div id="authArea"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ---------- PAGE 1: TIN TỨC & TẠP CHÍ ---------- -->
+  <section id="page-news" class="page">
+    <div class="hero">
+      <div class="container">
+        <div class="kicker mb-2">Tạp chí Nông nghiệp 4.0</div>
+        <h1 class="mb-3">Khi AI, Drone và Robot<br>bước xuống cánh đồng Việt</h1>
+        <p class="lead opacity-75 mb-0" style="max-width:620px">Phân tích chuyên sâu về Edge AI, UAV khảo sát sâu bệnh và robot mặt đất UGV — công nghệ đang thay đổi cách nhà nông canh tác.</p>
+      </div>
+    </div>
+    <div class="container py-5">
+      <h2 class="section-title mb-4">Bài viết mới nhất</h2>
+      <div id="articleList" class="row g-4"></div>
+    </div>
+  </section>
+
+  <!-- ---------- PAGE 2: SẢN PHẨM & DỊCH VỤ ---------- -->
+  <section id="page-shop" class="page">
+    <div class="container py-5">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+          <h2 class="section-title mb-1">Sản phẩm & Dịch vụ</h2>
+          <p class="text-muted mb-0">Thiết bị phần cứng và gói dịch vụ thuê theo mùa vụ</p>
+        </div>
+        <div class="input-group" style="max-width:300px">
+          <span class="input-group-text bg-white"><i class="fa-solid fa-magnifying-glass"></i></span>
+          <input id="searchInput" type="text" class="form-control" placeholder="Tìm sản phẩm...">
+        </div>
+      </div>
+      <div id="filterBar" class="d-flex flex-wrap gap-2 mb-4">
+        <button class="btn btn-outline-dark btn-sm filter-btn active" data-category="all">Tất cả</button>
+        <button class="btn btn-outline-dark btn-sm filter-btn" data-category="drone"><i class="fa-solid fa-helicopter me-1"></i>Drone</button>
+        <button class="btn btn-outline-dark btn-sm filter-btn" data-category="robot"><i class="fa-solid fa-robot me-1"></i>Robot vận chuyển</button>
+        <button class="btn btn-outline-dark btn-sm filter-btn" data-category="sensor"><i class="fa-solid fa-tower-broadcast me-1"></i>Trạm cảm biến</button>
+        <button class="btn btn-outline-dark btn-sm filter-btn" data-category="service"><i class="fa-solid fa-handshake me-1"></i>Dịch vụ thuê</button>
+      </div>
+      <div id="productList" class="row g-4"></div>
+    </div>
+  </section>
+
+  <!-- ---------- PAGE 3: CỘNG ĐỒNG NHÀ NÔNG ---------- -->
+  <section id="page-community" class="page">
+    <div class="container py-5">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h2 class="section-title mb-3">Cộng đồng Nhà Nông</h2>
+          <p class="text-muted">Chia sẻ kinh nghiệm canh tác, hỏi đáp về thiết bị và kết nối với nhà nông khắp cả nước.</p>
+          <div id="postFormArea" class="card p-3"></div>
+        </div>
+        <div class="col-lg-8">
+          <div id="postList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-4 mt-5">
+    <div class="container d-flex flex-wrap justify-content-between gap-2 small">
+      <div><i class="fa-solid fa-seedling me-1"></i> HighTech-Agriculture © 2026</div>
+      <div>HTML · Bootstrap 5.3 · Supabase · Vercel</div>
+    </div>
+  </footer>
+
+  <!-- Modal đọc bài viết -->
+  <div class="modal fade" id="articleModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content border-0">
+        <div class="modal-header border-0 pb-0">
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body px-4 pb-4" id="articleModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal đăng nhập / đăng ký -->
+  <div class="modal fade" id="authModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 p-2">
+        <div class="modal-header border-0">
+          <h5 class="modal-title fw-bold" id="authTitle">Đăng nhập</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="authForm" novalidate>
+            <div class="mb-3 d-none" id="nameGroup">
+              <label class="form-label">Họ và tên</label>
+              <input type="text" class="form-control" id="authName" placeholder="Nguyễn Văn A">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" id="authEmail" placeholder="ban@email.com" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Mật khẩu</label>
+              <input type="password" class="form-control" id="authPassword" placeholder="Tối thiểu 6 ký tự" required>
+            </div>
+            <div id="authError" class="text-danger small mb-2"></div>
+            <button type="submit" class="btn btn-green w-100" id="authSubmit">Đăng nhập</button>
+          </form>
+          <p class="text-center small mt-3 mb-0">
+            <span id="authSwitchText">Chưa có tài khoản?</span>
+            <a href="#" id="authSwitch" class="fw-semibold">Đăng ký</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offcanvas giỏ hàng -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartPanel" style="width:420px">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title fw-bold"><i class="fa-solid fa-cart-shopping me-2"></i>Giỏ hàng</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="cartItems" class="flex-grow-1"></div>
+      <div class="border-top pt-3">
+        <div class="d-flex justify-content-between mb-3">
+          <span class="fw-semibold">Tổng cộng</span>
+          <span id="cartTotal" class="price">0 ₫</span>
+        </div>
+        <form id="checkoutForm" novalidate>
+          <input type="text" class="form-control mb-2" id="coName" placeholder="Họ tên người nhận *">
+          <input type="tel" class="form-control mb-2" id="coPhone" placeholder="Số điện thoại *">
+          <input type="text" class="form-control mb-2" id="coAddress" placeholder="Địa chỉ giao hàng / nơi triển khai *">
+          <textarea class="form-control mb-2" id="coNote" rows="2" placeholder="Ghi chú (diện tích, loại cây trồng...)"></textarea>
+          <div id="checkoutError" class="text-danger small mb-2"></div>
+          <button type="submit" class="btn btn-lime w-100" id="checkoutBtn"><i class="fa-solid fa-paper-plane me-1"></i> Đặt hàng</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="appToast" class="toast align-items-center border-0" role="alert">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMsg"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+  /* =====================================================================
+   *  CẤU HÌNH
+   *  Điền URL và anon key của project Supabase (Settings → API).
+   *  Nếu để nguyên giá trị mẫu, web tự chạy ở chế độ DEMO (localStorage).
+   * ===================================================================== */
+  const CONFIG = {
+    SUPABASE_URL: 'https://wcgxwtbrdcxvxdqwzebu.supabase.co/rest/v1/',
+    SUPABASE_ANON_KEY: 'sb_publishable_mJu3Sr-av3HBA_F1Zawc_w_UgLltso8'
+  };
+  const DEMO_MODE = CONFIG.SUPABASE_URL.startsWith('YOUR_');
+  const db = DEMO_MODE ? null : window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+
+  /* Dữ liệu mẫu: dùng cho chế độ DEMO (bản thật lấy từ bảng Supabase) */
+  const SEED = {
+    articles: [
+      { id: 1, category: 'edge', title: 'Edge AI: Bộ não tại ruộng — xử lý ảnh sâu bệnh ngay trên thiết bị',
+        summary: 'Thay vì gửi ảnh lên cloud, các mô-đun như Jetson hay Raspberry Pi 5 chạy mô hình YOLO trực tiếp tại đồng ruộng.',
+        author: 'Ban biên tập', created_at: '2026-12-10',
+        content: 'Edge AI là xu hướng đưa việc suy luận mô hình học sâu xuống ngay thiết bị đầu cuối thay vì phụ thuộc vào máy chủ đám mây. Ở vùng nông thôn, nơi kết nối 4G chập chờn, đây là lợi thế quyết định.\n\nCác mô hình nhận diện như YOLOv8 bản nhỏ (n/s) sau khi lượng tử hóa có thể đạt 15–30 FPS trên phần cứng giá rẻ. Kết hợp kỹ thuật cắt ảnh (slicing) như SAHI giúp phát hiện các vết bệnh rất nhỏ trên lá mà ảnh toàn cảnh bỏ sót.\n\nThách thức còn lại là năng lượng và độ bền thiết bị ngoài trời: tấm pin mặt trời, vỏ chống nước IP65 và cơ chế ngủ đông khi không có ánh sáng là ba yếu tố cần tính đến khi triển khai.' },
+      { id: 2, category: 'uav', title: 'UAV khảo sát sâu bệnh: Bản đồ đa phổ thay cho đôi mắt người',
+        summary: 'Drone gắn camera đa phổ quét 50 ha trong một buổi sáng, phát hiện vùng cây suy yếu trước khi mắt thường thấy được.',
+        author: 'Ban biên tập', created_at: '2026-12-08',
+        content: 'Chỉ số NDVI tính từ dải cận hồng ngoại và đỏ cho biết mức độ quang hợp của tán lá. Vùng có NDVI giảm bất thường thường là dấu hiệu sớm của sâu bệnh, thiếu nước hoặc thiếu dinh dưỡng.\n\nMột quy trình khảo sát điển hình gồm: lập kế hoạch bay tự động theo lưới, chụp ảnh chồng phủ 70–80%, ghép ảnh trực giao (orthomosaic) và xuất bản đồ phân vùng xử lý.\n\nBản đồ này có thể nạp thẳng vào drone phun thuốc để phun theo biến lượng, giảm 20–40% lượng thuốc bảo vệ thực vật so với phun đại trà.' },
+      { id: 3, category: 'ugv', title: 'Robot mặt đất UGV: Từ vận chuyển nông sản đến làm cỏ tự động',
+        summary: 'Robot bánh xích tự hành theo luống, dùng LiDAR và GPS-RTK để định vị chính xác đến từng centimet.',
+        author: 'Ban biên tập', created_at: '2026-12-05',
+        content: 'UGV (Unmanned Ground Vehicle) trong nông nghiệp đảm nhận những việc nặng nhọc và lặp lại: chở thùng nông sản, kéo xe phun, làm cỏ cơ học giữa các luống.\n\nNền tảng phần mềm phổ biến là ROS2 với bộ Nav2 cho lập kế hoạch đường đi. GPS-RTK cho sai số 1–2 cm ngoài trời thoáng, còn trong nhà kính thì robot dựa vào LiDAR và odometry.\n\nVới trang trại vừa và nhỏ ở Việt Nam, mô hình thuê robot theo mùa vụ đang hấp dẫn hơn mua đứt nhờ giảm chi phí đầu tư ban đầu.' },
+      { id: 4, category: 'edge', title: 'IoT nhà kính: Trạm cảm biến và tưới tiêu tự động bằng dữ liệu',
+        summary: 'Cảm biến độ ẩm đất, nhiệt độ, EC và pH gửi dữ liệu mỗi 5 phút, hệ thống tự quyết định thời điểm tưới.',
+        author: 'Ban biên tập', created_at: '2026-12-01',
+        content: 'Một trạm cảm biến nhà kính cơ bản đo nhiệt độ – độ ẩm không khí, độ ẩm đất, cường độ ánh sáng, EC và pH dung dịch dinh dưỡng.\n\nDữ liệu được truyền qua LoRa hoặc Wi-Fi về gateway, sau đó lên dashboard. Các ngưỡng cài đặt sẵn sẽ kích hoạt van tưới, quạt hoặc lưới cắt nắng.\n\nĐiểm quan trọng là hiệu chuẩn cảm biến định kỳ: cảm biến EC và pH trôi giá trị khá nhanh nếu không được vệ sinh và hiệu chuẩn mỗi 2–4 tuần.' }
+    ],
+    products: [
+      { id: 1, category: 'drone', name: 'AgriDrone X8 — Drone phun thuốc 30L', price: 185000000, unit: 'chiếc', description: 'Bình chứa 30 lít, phun 10 ha/giờ, radar tránh vật cản, bay tự động theo bản đồ.', stock: 5 },
+      { id: 2, category: 'drone', name: 'ScoutCam M3 — Drone khảo sát đa phổ', price: 96000000, unit: 'chiếc', description: 'Camera 5 dải phổ, xuất bản đồ NDVI, thời gian bay 42 phút.', stock: 8 },
+      { id: 3, category: 'robot', name: 'FarmMule T200 — Robot vận chuyển bánh xích', price: 72000000, unit: 'chiếc', description: 'Tải trọng 200 kg, tự bám theo người hoặc đi theo tuyến GPS-RTK, pin 8 giờ.', stock: 4 },
+      { id: 4, category: 'robot', name: 'WeedBot R1 — Robot làm cỏ cơ học', price: 128000000, unit: 'chiếc', description: 'Nhận diện cỏ bằng camera AI, nhổ cỏ không dùng hóa chất, phù hợp rau hữu cơ.', stock: 2 },
+      { id: 5, category: 'sensor', name: 'GreenSense S5 — Trạm cảm biến 6 chỉ số', price: 12500000, unit: 'trạm', description: 'Đo nhiệt độ, độ ẩm, độ ẩm đất, ánh sáng, EC, pH; truyền LoRa, pin mặt trời.', stock: 30 },
+      { id: 6, category: 'sensor', name: 'AquaValve V2 — Bộ điều khiển tưới thông minh', price: 6800000, unit: 'bộ', description: '4 kênh van, lập lịch theo dữ liệu cảm biến, điều khiển qua điện thoại.', stock: 25 },
+      { id: 7, category: 'service', name: 'Gói khảo sát sâu bệnh bằng drone', price: 350000, unit: 'ha/lần', description: 'Bay khảo sát đa phổ, bàn giao bản đồ NDVI và báo cáo khuyến nghị trong 48 giờ.', stock: 999 },
+      { id: 8, category: 'service', name: 'Thuê robot vận chuyển theo mùa vụ', price: 4500000, unit: 'tháng', description: 'Bao gồm vận chuyển, lắp đặt, đào tạo vận hành và bảo trì trong thời gian thuê.', stock: 999 }
+    ],
+    posts: [
+      { id: 1, author_name: 'Anh Tư (Đồng Tháp)', title: 'Drone phun thuốc có tiết kiệm thật không?', content: 'Mùa vừa rồi tôi thuê drone phun cho 5 công lúa, thấy đỡ công và thuốc ít hơn khoảng 30%. Bà con nào dùng lâu rồi cho xin kinh nghiệm chọn giờ bay.', created_at: '2026-12-12T07:30:00' },
+      { id: 2, author_name: 'Chị Lan (Lâm Đồng)', title: 'Cảm biến EC trong nhà kính bị sai số', content: 'Trạm cảm biến nhà tôi đo EC cứ cao dần sau 3 tuần. Có cần hiệu chuẩn thường xuyên không mọi người?', created_at: '2026-12-11T19:10:00' }
+    ]
+  };
+
+  /* =====================================================================
+   *  MODEL — Dữ liệu & nghiệp vụ xử lý dữ liệu
+   *  (Supabase khi có cấu hình, localStorage khi chạy DEMO)
+   * ===================================================================== */
+  const LocalStore = {
+    get(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } },
+    set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} }
+  };
+
+  const ArticleModel = {
+    async getAll() {
+      if (DEMO_MODE) return SEED.articles;
+      const { data, error } = await db.from('articles').select('*').order('created_at', { ascending: false });
+      if (error) throw error;
+      return data;
+    },
+    findById(list, id) { return list.find(a => String(a.id) === String(id)); }
+  };
+
+  const ProductModel = {
+    async getAll() {
+      if (DEMO_MODE) return SEED.products;
+      const { data, error } = await db.from('products').select('*').order('id');
+      if (error) throw error;
+      return data;
+    },
+    filter(list, category, keyword) {
+      const kw = keyword.trim().toLowerCase();
+      return list.filter(p =>
+        (category === 'all' || p.category === category) &&
+        (!kw || p.name.toLowerCase().includes(kw) || p.description.toLowerCase().includes(kw))
+      );
+    },
+    findById(list, id) { return list.find(p => String(p.id) === String(id)); }
+  };
+
+  const CartModel = {
+    KEY: 'hta_cart',
+    getItems() { return LocalStore.get(this.KEY, []); },
+    save(items) { LocalStore.set(this.KEY, items); },
+    add(product) {
+      const items = this.getItems();
+      const found = items.find(i => i.id === product.id);
+      if (found) found.quantity += 1;
+      else items.push({ id: product.id, name: product.name, price: product.price, unit: product.unit, category: product.category, quantity: 1 });
+      this.save(items);
+    },
+    updateQuantity(id, qty) {
+      const items = this.getItems().map(i => i.id == id ? { ...i, quantity: Math.max(1, qty) } : i);
+      this.save(items);
+    },
+    remove(id) { this.save(this.getItems().filter(i => i.id != id)); },
+    clear() { this.save([]); },
+    getTotal() { return this.getItems().reduce((sum, i) => sum + i.price * i.quantity, 0); },
+    getCount() { return this.getItems().reduce((sum, i) => sum + i.quantity, 0); }
+  };
+
+  const OrderModel = {
+    async create(customer, items, total, user) {
+      const orderId = crypto.randomUUID();
+      const order = {
+        id: orderId,
+        user_id: user ? user.id : null,
+        customer_name: customer.name,
+        phone: customer.phone,
+        address: customer.address,
+        note: customer.note,
+        total,
+        status: 'pending'
+      };
+      const orderItems = items.map(i => ({
+        order_id: orderId, product_id: i.id, product_name: i.name, price: i.price, quantity: i.quantity
+      }));
+      if (DEMO_MODE) {
+        const orders = LocalStore.get('hta_orders', []);
+        orders.push({ ...order, items: orderItems, created_at: new Date().toISOString() });
+        LocalStore.set('hta_orders', orders);
+        return orderId;
+      }
+      const { error: e1 } = await db.from('orders').insert(order);
+      if (e1) throw e1;
+      const { error: e2 } = await db.from('order_items').insert(orderItems);
+      if (e2) throw e2;
+      return orderId;
+    }
+  };
+
+  const PostModel = {
+    async getAll() {
+      if (DEMO_MODE) {
+        const local = LocalStore.get('hta_posts', []);
+        return [...local, ...SEED.posts].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      }
+      const { data, error } = await db.from('posts').select('*').order('created_at', { ascending: false });
+      if (error) throw error;
+      return data;
+    },
+    async create({ title, content }, user) {
+      const post = { user_id: user.id, author_name: user.name, title, content };
+      if (DEMO_MODE) {
+        const local = LocalStore.get('hta_posts', []);
+        local.unshift({ ...post, id: Date.now(), created_at: new Date().toISOString() });
+        LocalStore.set('hta_posts', local);
+        return;
+      }
+      const { error } = await db.from('posts').insert(post);
+      if (error) throw error;
+    }
+  };
+
+  const AuthModel = {
+    toUser(u) { return u ? { id: u.id, email: u.email, name: u.user_metadata?.full_name || u.email.split('@')[0] } : null; },
+    async getUser() {
+      if (DEMO_MODE) return LocalStore.get('hta_session', null);
+      const { data } = await db.auth.getUser();
+      return this.toUser(data.user);
+    },
+    async signUp(name, email, password) {
+      if (DEMO_MODE) {
+        const users = LocalStore.get('hta_users', []);
+        if (users.some(u => u.email === email)) throw new Error('Email đã được đăng ký');
+        const user = { id: crypto.randomUUID(), email, name, password };
+        users.push(user);
+        LocalStore.set('hta_users', users);
+        LocalStore.set('hta_session', { id: user.id, email, name });
+        return;
+      }
+      const { error } = await db.auth.signUp({ email, password, options: { data: { full_name: name } } });
+      if (error) throw error;
+    },
+    async signIn(email, password) {
+      if (DEMO_MODE) {
+        const user = LocalStore.get('hta_users', []).find(u => u.email === email && u.password === password);
+        if (!user) throw new Error('Sai email hoặc mật khẩu');
+        LocalStore.set('hta_session', { id: user.id, email: user.email, name: user.name });
+        return;
+      }
+      const { error } = await db.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+    },
+    async signOut() {
+      if (DEMO_MODE) { localStorage.removeItem('hta_session'); return; }
+      await db.auth.signOut();
+    }
+  };
+
+  /* =====================================================================
+   *  VIEW — Hiển thị dữ liệu ra giao diện (DOM manipulation)
+   * ===================================================================== */
+  const View = {
+    CATEGORY_META: {
+      edge:    { label: 'EDGE AI', icon: 'fa-microchip', bg: 'bg-edge' },
+      uav:     { label: 'UAV / DRONE', icon: 'fa-satellite-dish', bg: 'bg-uav' },
+      ugv:     { label: 'ROBOT UGV', icon: 'fa-tractor', bg: 'bg-ugv' },
+      drone:   { label: 'DRONE', icon: 'fa-helicopter', bg: 'bg-drone' },
+      robot:   { label: 'ROBOT', icon: 'fa-robot', bg: 'bg-robot' },
+      sensor:  { label: 'CẢM BIẾN', icon: 'fa-tower-broadcast', bg: 'bg-sensor' },
+      service: { label: 'DỊCH VỤ', icon: 'fa-handshake', bg: 'bg-service' }
+    },
+    escape(str) {
+      return String(str ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    },
+    money(v) { return Number(v).toLocaleString('vi-VN') + ' ₫'; },
+    date(v) { return new Date(v).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }); },
+    cover(category, large = false) {
+      const m = this.CATEGORY_META[category] || this.CATEGORY_META.edge;
+      return `<div class="cover ${m.bg} ${large ? 'lg' : ''}"><span class="tag">${m.label}</span><i class="fa-solid ${m.icon}"></i></div>`;
+    },
+
+    showPage(tab) {
+      document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + tab));
+      document.querySelectorAll('.nav-tab').forEach(a => a.classList.toggle('active', a.dataset.tab === tab));
+      window.scrollTo({ top: 0 });
+    },
+
+    renderArticles(list) {
+      document.getElementById('articleList').innerHTML = list.map(a => `
+        <div class="col-md-6 col-lg-3">
+          <div class="card article-card h-100" data-article-id="${a.id}">
+            ${this.cover(a.category)}
+            <div class="card-body">
+              <div class="meta mb-2"><i class="fa-regular fa-calendar me-1"></i>${this.date(a.created_at)} · ${this.escape(a.author)}</div>
+              <h5 class="card-title">${this.escape(a.title)}</h5>
+              <p class="card-text text-muted small">${this.escape(a.summary)}</p>
+            </div>
+            <div class="card-footer bg-white border-0 pt-0 pb-3"><span class="text-success fw-semibold small">Đọc tiếp <i class="fa-solid fa-arrow-right ms-1"></i></span></div>
+          </div>
+        </div>`).join('');
+    },
+
+    renderArticleDetail(a) {
+      document.getElementById('articleModalBody').innerHTML = `
+        ${this.cover(a.category, true)}
+        <div class="meta mt-3">${this.date(a.created_at)} · ${this.escape(a.author)}</div>
+        <h2 class="fw-bold my-2">${this.escape(a.title)}</h2>
+        <p class="lead text-muted">${this.escape(a.summary)}</p>
+        <div class="article-body">${a.content.split('\n\n').map(p => `<p>${this.escape(p)}</p>`).join('')}</div>`;
+    },
+
+    renderProducts(list) {
+      const el = document.getElementById('productList');
+      if (!list.length) { el.innerHTML = '<p class="text-muted">Không tìm thấy sản phẩm phù hợp.</p>'; return; }
+      el.innerHTML = list.map(p => `
+        <div class="col-sm-6 col-lg-3">
+          <div class="card h-100">
+            ${this.cover(p.category)}
+            <div class="card-body d-flex flex-column">
+              <h6 class="fw-bold">${this.escape(p.name)}</h6>
+              <p class="small text-muted flex-grow-1">${this.escape(p.description)}</p>
+              <div class="price mb-2">${this.money(p.price)} <small class="text-muted fw-normal fs-6">/ ${this.escape(p.unit)}</small></div>
+              <button class="btn btn-green btn-sm" data-add-cart="${p.id}"><i class="fa-solid fa-cart-plus me-1"></i>
+                ${p.category === 'service' ? 'Đăng ký dịch vụ' : 'Thêm vào giỏ'}</button>
+            </div>
+          </div>
+        </div>`).join('');
+    },
+
+    setActiveFilter(category) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.category === category));
+    },
+
+    renderCart(items, total) {
+      const el = document.getElementById('cartItems');
+      el.innerHTML = !items.length
+        ? '<div class="text-center text-muted py-5"><i class="fa-solid fa-basket-shopping fa-2x mb-2"></i><p>Giỏ hàng đang trống</p></div>'
+        : items.map(i => `
+          <div class="cart-item d-flex gap-2 align-items-center">
+            <div class="flex-grow-1">
+              <div class="fw-semibold small">${this.escape(i.name)}</div>
+              <div class="text-muted small">${this.money(i.price)} / ${this.escape(i.unit)}</div>
+            </div>
+            <input type="number" min="1" class="form-control form-control-sm qty-input" value="${i.quantity}" data-qty="${i.id}">
+            <button class="btn btn-sm btn-outline-danger" data-remove="${i.id}"><i class="fa-solid fa-trash"></i></button>
+          </div>`).join('');
+      document.getElementById('cartTotal').textContent = this.money(total);
+    },
+
+    renderCartBadge(count) { document.getElementById('cartBadge').textContent = count; },
+
+    renderAuthArea(user) {
+      document.getElementById('authArea').innerHTML = user
+        ? `<div class="dropdown">
+             <button class="btn btn-lime dropdown-toggle" data-bs-toggle="dropdown"><i class="fa-solid fa-user me-1"></i>${this.escape(user.name)}</button>
+             <ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#" id="logoutBtn"><i class="fa-solid fa-right-from-bracket me-2"></i>Đăng xuất</a></li></ul>
+           </div>`
+        : `<button class="btn btn-lime" id="openLoginBtn"><i class="fa-solid fa-right-to-bracket me-1"></i>Đăng nhập</button>`;
+    },
+
+    renderPostForm(user) {
+      document.getElementById('postFormArea').innerHTML = user
+        ? `<h6 class="fw-bold mb-3"><i class="fa-solid fa-pen-to-square me-1"></i> Viết bài mới</h6>
+           <form id="postForm" novalidate>
+             <input type="text" class="form-control mb-2" id="postTitle" placeholder="Tiêu đề bài viết" maxlength="150">
+             <textarea class="form-control mb-2" id="postContent" rows="5" placeholder="Bạn muốn chia sẻ hoặc hỏi điều gì?"></textarea>
+             <div id="postError" class="text-danger small mb-2"></div>
+             <button type="submit" class="btn btn-green w-100" id="postSubmit">Đăng bài</button>
+           </form>`
+        : `<div class="text-center py-3">
+             <i class="fa-solid fa-lock fa-2x text-muted mb-2"></i>
+             <p class="small text-muted">Đăng nhập để tham gia thảo luận cùng cộng đồng.</p>
+             <button class="btn btn-green" id="loginToPostBtn">Đăng nhập ngay</button>
+           </div>`;
+    },
+
+    renderPosts(list) {
+      document.getElementById('postList').innerHTML = !list.length
+        ? '<p class="text-muted">Chưa có bài viết nào. Hãy là người đầu tiên!</p>'
+        : list.map(p => `
+          <div class="card post-card mb-3"><div class="card-body">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <div class="avatar">${this.escape((p.author_name || '?').charAt(0).toUpperCase())}</div>
+              <div><div class="fw-semibold">${this.escape(p.author_name)}</div><div class="meta">${new Date(p.created_at).toLocaleString('vi-VN')}</div></div>
+            </div>
+            <h5 class="fw-bold">${this.escape(p.title)}</h5>
+            <p class="mb-0" style="white-space:pre-line">${this.escape(p.content)}</p>
+          </div></div>`).join('');
+    },
+
+    setAuthMode(isRegister) {
+      document.getElementById('authTitle').textContent = isRegister ? 'Đăng ký tài khoản' : 'Đăng nhập';
+      document.getElementById('authSubmit').textContent = isRegister ? 'Đăng ký' : 'Đăng nhập';
+      document.getElementById('nameGroup').classList.toggle('d-none', !isRegister);
+      document.getElementById('authSwitchText').textContent = isRegister ? 'Đã có tài khoản?' : 'Chưa có tài khoản?';
+      document.getElementById('authSwitch').textContent = isRegister ? 'Đăng nhập' : 'Đăng ký';
+      document.getElementById('authError').textContent = '';
+    },
+
+    setError(id, msg) { document.getElementById(id).textContent = msg || ''; },
+
+    setLoading(btnId, loading, text) {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      btn.disabled = loading;
+      if (loading) { btn.dataset.text = btn.innerHTML; btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span>${text}`; }
+      else if (btn.dataset.text) btn.innerHTML = btn.dataset.text;
+    },
+
+    toast(msg, type = 'success') {
+      const el = document.getElementById('appToast');
+      el.className = `toast align-items-center border-0 text-white bg-${type === 'success' ? 'success' : 'danger'}`;
+      document.getElementById('toastMsg').textContent = msg;
+      bootstrap.Toast.getOrCreateInstance(el).show();
+    }
+  };
+
+  /* =====================================================================
+   *  CONTROLLER — Bắt sự kiện, kiểm tra dữ liệu, điều phối Model ↔ View
+   * ===================================================================== */
+  const App = {
+    state: { articles: [], products: [], category: 'all', keyword: '', user: null, isRegister: false },
+
+    async init() {
+      if (DEMO_MODE) document.getElementById('demoBanner').classList.remove('d-none');
+      this.bindEvents();
+      this.route();
+      this.state.user = await AuthModel.getUser();
+      this.refreshAuth();
+      this.refreshCart();
+      if (!DEMO_MODE) db.auth.onAuthStateChange((_e, session) => {
+        this.state.user = AuthModel.toUser(session?.user);
+        this.refreshAuth();
+      });
+      await Promise.all([this.loadArticles(), this.loadProducts(), this.loadPosts()]);
+    },
+
+    /* --- Điều hướng (hash routing) --- */
+    route() {
+      const tab = (location.hash || '#news').slice(1);
+      View.showPage(['news', 'shop', 'community'].includes(tab) ? tab : 'news');
+    },
+
+    /* --- Nạp dữ liệu --- */
+    async loadArticles() {
+      try { this.state.articles = await ArticleModel.getAll(); View.renderArticles(this.state.articles); }
+      catch (e) { View.toast('Không tải được bài viết: ' + e.message, 'error'); }
+    },
+    async loadProducts() {
+      try { this.state.products = await ProductModel.getAll(); this.applyFilter(); }
+      catch (e) { View.toast('Không tải được sản phẩm: ' + e.message, 'error'); }
+    },
+    async loadPosts() {
+      try { View.renderPosts(await PostModel.getAll()); }
+      catch (e) { View.toast('Không tải được bài cộng đồng: ' + e.message, 'error'); }
+    },
+
+    applyFilter() {
+      View.setActiveFilter(this.state.category);
+      View.renderProducts(ProductModel.filter(this.state.products, this.state.category, this.state.keyword));
+    },
+    refreshCart() {
+      View.renderCart(CartModel.getItems(), CartModel.getTotal());
+      View.renderCartBadge(CartModel.getCount());
+    },
+    refreshAuth() {
+      View.renderAuthArea(this.state.user);
+      View.renderPostForm(this.state.user);
+    },
+    openAuth(isRegister = false) {
+      this.state.isRegister = isRegister;
+      View.setAuthMode(isRegister);
+      bootstrap.Modal.getOrCreateInstance('#authModal').show();
+    },
+
+    /* --- Gắn sự kiện (event delegation) --- */
+    bindEvents() {
+      window.addEventListener('hashchange', () => this.route());
+
+      document.getElementById('articleList').addEventListener('click', e => this.handleOpenArticle(e));
+      document.getElementById('filterBar').addEventListener('click', e => this.handleFilterClick(e));
+      document.getElementById('searchInput').addEventListener('input', e => this.handleSearch(e));
+      document.getElementById('productList').addEventListener('click', e => this.handleAddToCart(e));
+      document.getElementById('cartItems').addEventListener('change', e => this.handleQuantityChange(e));
+      document.getElementById('cartItems').addEventListener('click', e => this.handleRemoveItem(e));
+      document.getElementById('checkoutForm').addEventListener('submit', e => this.handleCheckout(e));
+      document.getElementById('authForm').addEventListener('submit', e => this.handleAuthSubmit(e));
+      document.getElementById('authSwitch').addEventListener('click', e => { e.preventDefault(); this.openAuth(!this.state.isRegister); });
+
+      document.addEventListener('click', e => {
+        if (e.target.closest('#openLoginBtn') || e.target.closest('#loginToPostBtn')) this.openAuth(false);
+        if (e.target.closest('#logoutBtn')) { e.preventDefault(); this.handleLogout(); }
+      });
+      document.addEventListener('submit', e => { if (e.target.id === 'postForm') this.handleCreatePost(e); });
+    },
+
+    /* --- Xử lý sự kiện --- */
+    handleOpenArticle(e) {
+      const card = e.target.closest('[data-article-id]');
+      if (!card) return;
+      const article = ArticleModel.findById(this.state.articles, card.dataset.articleId);
+      if (!article) return;
+      View.renderArticleDetail(article);
+      bootstrap.Modal.getOrCreateInstance('#articleModal').show();
+    },
+
+    handleFilterClick(e) {
+      const btn = e.target.closest('[data-category]');
+      if (!btn) return;
+      this.state.category = btn.dataset.category;
+      this.applyFilter();
+    },
+
+    handleSearch(e) {
+      this.state.keyword = e.target.value;
+      this.applyFilter();
+    },
+
+    handleAddToCart(e) {
+      const btn = e.target.closest('[data-add-cart]');
+      if (!btn) return;
+      const product = ProductModel.findById(this.state.products, btn.dataset.addCart);
+      CartModel.add(product);
+      this.refreshCart();
+      View.toast(`Đã thêm "${product.name}" vào giỏ`);
+    },
+
+    handleQuantityChange(e) {
+      if (!e.target.matches('[data-qty]')) return;
+      const qty = parseInt(e.target.value, 10);
+      CartModel.updateQuantity(e.target.dataset.qty, isNaN(qty) ? 1 : qty);
+      this.refreshCart();
+    },
+
+    handleRemoveItem(e) {
+      const btn = e.target.closest('[data-remove]');
+      if (!btn) return;
+      CartModel.remove(btn.dataset.remove);
+      this.refreshCart();
+    },
+
+    validateCheckout(c) {
+      if (!CartModel.getItems().length) return 'Giỏ hàng đang trống.';
+      if (c.name.length < 2) return 'Vui lòng nhập họ tên người nhận.';
+      if (!/^(0|\+84)\d{9}$/.test(c.phone)) return 'Số điện thoại không hợp lệ (VD: 0912345678).';
+      if (c.address.length < 5) return 'Vui lòng nhập địa chỉ đầy đủ.';
+      return null;
+    },
+
+    async handleCheckout(e) {
+      e.preventDefault();
+      const customer = {
+        name: document.getElementById('coName').value.trim(),
+        phone: document.getElementById('coPhone').value.trim().replace(/\s/g, ''),
+        address: document.getElementById('coAddress').value.trim(),
+        note: document.getElementById('coNote').value.trim()
+      };
+      const error = this.validateCheckout(customer);
+      View.setError('checkoutError', error);
+      if (error) return;
+
+      View.setLoading('checkoutBtn', true, 'Đang gửi...');
+      try {
+        const orderId = await OrderModel.create(customer, CartModel.getItems(), CartModel.getTotal(), this.state.user);
+        CartModel.clear();
+        this.refreshCart();
+        e.target.reset();
+        bootstrap.Offcanvas.getOrCreateInstance('#cartPanel').hide();
+        View.toast(`Đặt hàng thành công! Mã đơn: ${orderId.slice(0, 8).toUpperCase()}`);
+      } catch (err) {
+        View.setError('checkoutError', 'Lỗi khi đặt hàng: ' + err.message);
+      } finally {
+        View.setLoading('checkoutBtn', false);
+      }
+    },
+
+    async handleAuthSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('authName').value.trim();
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+      let error = null;
+      if (this.state.isRegister && name.length < 2) error = 'Vui lòng nhập họ tên.';
+      else if (!/^\S+@\S+\.\S+$/.test(email)) error = 'Email không hợp lệ.';
+      else if (password.length < 6) error = 'Mật khẩu tối thiểu 6 ký tự.';
+      View.setError('authError', error);
+      if (error) return;
+
+      View.setLoading('authSubmit', true, 'Đang xử lý...');
+      try {
+        if (this.state.isRegister) await AuthModel.signUp(name, email, password);
+        else await AuthModel.signIn(email, password);
+        this.state.user = await AuthModel.getUser();
+        this.refreshAuth();
+        bootstrap.Modal.getOrCreateInstance('#authModal').hide();
+        e.target.reset();
+        View.toast(this.state.user ? `Xin chào, ${this.state.user.name}!` : 'Đăng ký thành công! Kiểm tra email để xác nhận tài khoản.');
+      } catch (err) {
+        View.setError('authError', err.message);
+      } finally {
+        View.setLoading('authSubmit', false);
+      }
+    },
+
+    async handleLogout() {
+      await AuthModel.signOut();
+      this.state.user = null;
+      this.refreshAuth();
+      View.toast('Đã đăng xuất');
+    },
+
+    async handleCreatePost(e) {
+      e.preventDefault();
+      if (!this.state.user) { this.openAuth(false); return; }
+      const title = document.getElementById('postTitle').value.trim();
+      const content = document.getElementById('postContent').value.trim();
+      let error = null;
+      if (title.length < 5) error = 'Tiêu đề tối thiểu 5 ký tự.';
+      else if (content.length < 10) error = 'Nội dung tối thiểu 10 ký tự.';
+      View.setError('postError', error);
+      if (error) return;
+
+      View.setLoading('postSubmit', true, 'Đang đăng...');
+      try {
+        await PostModel.create({ title, content }, this.state.user);
+        e.target.reset();
+        await this.loadPosts();
+        View.toast('Đã đăng bài thành công!');
+      } catch (err) {
+        View.setError('postError', 'Lỗi: ' + err.message);
+      } finally {
+        View.setLoading('postSubmit', false);
+      }
+    }
+  };
+
+  document.addEventListener('DOMContentLoaded', () => App.init());
+  </script>
+</body>
+</html>
